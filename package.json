@@ -2,5 +2,12 @@
 	"name": "codex-memoria-site",
 	"private": true,
 	"type": "module",
-	"description": "Dev tooling for the Codex Memoria theme; nothing here ships with the theme."
+	"description": "Dev tooling for the Codex Memoria theme; nothing here ships with the theme.",
+	"scripts": {
+		"a11y": "node tests/a11y/axe-audit.js"
+	},
+	"devDependencies": {
+		"axe-core": "4.14.0",
+		"playwright-core": "1.63.0"
+	}
 }
