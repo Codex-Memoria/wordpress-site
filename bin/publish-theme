@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Mirrors theme/codex-memoria, with its history, to the main branch of Codex-Memoria/wordpress-theme, the theme on
+# its own for those who only want the theme. This repository stays the source: never commit to the mirror.
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+mirror="git@github.com:Codex-Memoria/wordpress-theme.git"
+split="$(git subtree split --quiet --prefix=theme/codex-memoria)"
+git push "$mirror" "$split:refs/heads/main"
