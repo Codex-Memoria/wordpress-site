@@ -11,6 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/inc/french-typography.php';
 require_once __DIR__ . '/inc/page-contents.php';
+require_once __DIR__ . '/inc/page-meta.php';
 
 const CONTRAST_STORAGE_KEY = 'cm-contrast';
 
@@ -169,6 +170,18 @@ function print_theme_color(): void {
 	echo '<meta name="theme-color" content="#0D1A26" media="(prefers-color-scheme: dark)">' . "\n";
 }
 add_action( 'wp_head', __NAMESPACE__ . '\print_theme_color', 2 );
+
+/**
+ * Prints the description and Open Graph tags of pages, posts and the news index; archives, search and 404 have none.
+ */
+function print_page_meta(): void {
+	if ( ! is_singular() && ! is_home() ) {
+		return;
+	}
+
+	echo Meta\tags( Meta\page_of( is_home() ? (int) get_option( 'page_for_posts' ) : get_queried_object_id() ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- tags() escapes every value.
+}
+add_action( 'wp_head', __NAMESPACE__ . '\print_page_meta', 3 );
 
 /**
  * Prints the no-script stylesheet: the overlay menu and the contrast toggle need script modules.
