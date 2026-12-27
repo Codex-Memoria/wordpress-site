@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Seeds settings, pages, posts, menu and site icon from content/site.json, fills the association values left
+# empty in Réglages › Association, renames the default category, moves the sample content listed there to the
+# trash and deletes the unused plugins it names. Pass --overwrite to rewrite published pages and posts.
+# Prerequisite: the fr_FR core language pack is installed on the target
+# (WP-CLI: wp language core install fr_FR), or the language write is rejected.
+set -euo pipefail
+
+# shellcheck source=lib/load-wp-env.sh
+. "$(dirname "$0")/lib/load-wp-env.sh"
+
+exec python3 "$(dirname "$0")/../tools/deploy_site.py" "$@"
