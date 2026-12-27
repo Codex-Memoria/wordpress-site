@@ -9,10 +9,32 @@ namespace CodexMemoria;
 
 defined( 'ABSPATH' ) || exit;
 
+require_once __DIR__ . '/inc/french-typography.php';
+
 const CONTRAST_STORAGE_KEY = 'cm-contrast';
 
 // Post types whose templates (page.html, single.html) set their content in a folio.
 const FOLIO_POST_TYPES = array( 'page', 'post' );
+
+// Blocks that render reader-facing prose; containers among them re-process their children, which the rules allow.
+const FRENCH_TEXT_BLOCKS = array(
+	'core/paragraph',
+	'core/heading',
+	'core/list-item',
+	'core/button',
+	'core/quote',
+	'core/pullquote',
+	'core/table',
+	'core/details',
+	'core/footnotes',
+	'core/post-title',
+	'core/post-excerpt',
+	'core/query-title',
+	'core/site-tagline',
+	'core/navigation-link',
+	'core/post-navigation-link',
+	'core/breadcrumbs',
+);
 
 /**
  * Enqueues the child stylesheet, which block themes do not load on their own, after the parent's so it wins equal-specificity rules.
@@ -136,6 +158,33 @@ function print_no_script_styles(): void {
 	printf( "<noscript><link rel=\"stylesheet\" href=\"%s\"></noscript>\n", esc_url( $url ) );
 }
 add_action( 'wp_head', __NAMESPACE__ . '\print_no_script_styles', 20 );
+
+/**
+ * Applies French typography to the rendered markup of prose blocks.
+ *
+ * @param block_content - Rendered markup of the block.
+ * @param block - Parsed block, read for its name.
+ * @returns The markup with French spacing when the block renders prose, unchanged otherwise.
+ */
+function apply_french_spacing( string $block_content, array $block ): string {
+	if ( ! in_array( $block['blockName'], FRENCH_TEXT_BLOCKS, true ) ) {
+		return $block_content;
+	}
+
+	return Typography\apply_to_html( $block_content );
+}
+
+/**
+ * Hooks French typography into block rendering when the site speaks French.
+ */
+function register_french_typography(): void {
+	if ( ! str_starts_with( get_locale(), 'fr' ) ) {
+		return;
+	}
+
+	add_filter( 'render_block', __NAMESPACE__ . '\apply_french_spacing', 10, 2 );
+}
+add_action( 'after_setup_theme', __NAMESPACE__ . '\register_french_typography' );
 
 /**
  * Registers the identity's block styles; their look lives in style.css.
