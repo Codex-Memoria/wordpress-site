@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Snapshots the live site into backups/ through its REST API, read-only: pages, posts, menus, categories,
+# settings (admin email left out), association values, uploads, and the plugin and theme lists.
+set -euo pipefail
+
+# shellcheck source=lib/load-wp-env.sh
+. "$(dirname "$0")/lib/load-wp-env.sh"
+
+exec python3 "$(dirname "$0")/../tools/backup_site.py" "$@"
