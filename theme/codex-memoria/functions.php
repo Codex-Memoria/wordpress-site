@@ -51,6 +51,22 @@ function add_folio_wide_size_to_editor( array $settings, \WP_Block_Editor_Contex
 add_filter( 'block_editor_settings_all', __NAMESPACE__ . '\add_folio_wide_size_to_editor', 10, 2 );
 
 /**
+ * Appends the SVG favicon, which follows the colour scheme, to core's PNG site icons; Safari and touch icons keep the PNGs.
+ *
+ * @param tags - Site icon tags printed by core.
+ * @returns The tags with the SVG favicon appended.
+ */
+function add_svg_favicon( array $tags ): array {
+	$tags[] = sprintf(
+		'<link rel="icon" href="%s" type="image/svg+xml" sizes="any" />',
+		esc_url( get_stylesheet_directory_uri() . '/assets/images/favicon.svg' )
+	);
+
+	return $tags;
+}
+add_filter( 'site_icon_meta_tags', __NAMESPACE__ . '\add_svg_favicon' );
+
+/**
  * Tints the mobile browser chrome with the page background of each colour scheme: the base token of theme.json and of the dark block in style.css.
  */
 function print_theme_color(): void {
