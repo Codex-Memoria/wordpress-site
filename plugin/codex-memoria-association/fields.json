@@ -30,6 +30,13 @@
 			]
 		},
 		{
+			"id": "search",
+			"title": "Moteurs de recherche",
+			"fields": [
+				{ "key": "google_site_verification", "label": "Code de validation Google Search Console", "type": "text", "help": "Le contenu de l'attribut content de la balise, sans la balise elle-même." }
+			]
+		},
+		{
 			"id": "governance",
 			"title": "Vie associative",
 			"fields": [

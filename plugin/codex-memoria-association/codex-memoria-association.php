@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Codex Memoria — Association
- * Description: Réglages › Association : courriel, liens d'adhésion et de don, adresses GitHub, documents officiels. Les pages et le thème les affichent là où ils écrivent {{association:clé}}. Ajoute aussi les en-têtes de sécurité des pages publiques et garde privés les identifiants des comptes.
- * Version: 1.0.0
+ * Description: Réglages › Association : courriel, liens d'adhésion et de don, adresses GitHub, documents officiels. Les pages et le thème les affichent là où ils écrivent {{association:clé}}. Ajoute aussi les en-têtes de sécurité des pages publiques, la balise de validation Google Search Console, et garde privés les identifiants des comptes.
+ * Version: 1.2.0
  * Requires at least: 7.1
  * Requires PHP: 8.1
  * Author: Codex Memoria
@@ -21,6 +21,7 @@ require_once __DIR__ . '/inc/values.php';
 require_once __DIR__ . '/inc/settings.php';
 require_once __DIR__ . '/inc/headers.php';
 require_once __DIR__ . '/inc/accounts.php';
+require_once __DIR__ . '/inc/search-console.php';
 
 /**
  * Writes the stored values into a rendered block, or leaves the block out when one of its values is empty, and leaves
@@ -44,6 +45,7 @@ function fill_block( string $block_content, array $block ): string {
 }
 add_filter( 'render_block', __NAMESPACE__ . '\fill_block', 5, 2 );
 
+add_action( 'wp_head', __NAMESPACE__ . '\print_verification_tag', 1 );
 add_action( 'send_headers', __NAMESPACE__ . '\send_security_headers' );
 add_filter( 'rest_endpoints', __NAMESPACE__ . '\hide_user_routes' );
 add_filter( 'wp_sitemaps_add_provider', __NAMESPACE__ . '\drop_users_sitemap', 10, 2 );
