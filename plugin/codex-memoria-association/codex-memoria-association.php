@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Codex Memoria — Association
- * Description: Réglages › Association : courriel, liens d'adhésion et de don, adresses GitHub, documents officiels. Les pages et le thème les affichent là où ils écrivent {{association:clé}}. Ajoute aussi les en-têtes de sécurité des pages publiques.
+ * Description: Réglages › Association : courriel, liens d'adhésion et de don, adresses GitHub, documents officiels. Les pages et le thème les affichent là où ils écrivent {{association:clé}}. Ajoute aussi les en-têtes de sécurité des pages publiques et garde privés les identifiants des comptes.
  * Version: 1.0.0
  * Requires at least: 7.1
  * Requires PHP: 8.1
@@ -20,6 +20,7 @@ defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/inc/values.php';
 require_once __DIR__ . '/inc/settings.php';
 require_once __DIR__ . '/inc/headers.php';
+require_once __DIR__ . '/inc/accounts.php';
 
 /**
  * Writes the stored values into a rendered block, or leaves the block out when one of its values is empty, and leaves
@@ -44,6 +45,12 @@ function fill_block( string $block_content, array $block ): string {
 add_filter( 'render_block', __NAMESPACE__ . '\fill_block', 5, 2 );
 
 add_action( 'send_headers', __NAMESPACE__ . '\send_security_headers' );
+add_filter( 'rest_endpoints', __NAMESPACE__ . '\hide_user_routes' );
+add_filter( 'wp_sitemaps_add_provider', __NAMESPACE__ . '\drop_users_sitemap', 10, 2 );
+// Before redirect_canonical (priority 10), which sends ?author=N to the archive named after the login.
+add_action( 'template_redirect', __NAMESPACE__ . '\hide_author_archives', 0 );
+add_filter( 'the_author', __NAMESPACE__ . '\association_as_author' );
+add_filter( 'oembed_response_data', __NAMESPACE__ . '\association_in_oembed' );
 add_action( 'init', __NAMESPACE__ . '\register_option' );
 add_action( 'admin_init', __NAMESPACE__ . '\register_form' );
 add_action( 'admin_menu', __NAMESPACE__ . '\add_page' );
