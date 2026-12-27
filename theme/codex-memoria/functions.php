@@ -10,6 +10,7 @@ namespace CodexMemoria;
 defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/inc/french-typography.php';
+require_once __DIR__ . '/inc/page-contents.php';
 
 const CONTRAST_STORAGE_KEY = 'cm-contrast';
 
@@ -73,6 +74,27 @@ function add_folio_wide_size_to_editor( array $settings, \WP_Block_Editor_Contex
 	return $settings;
 }
 add_filter( 'block_editor_settings_all', __NAMESPACE__ . '\add_folio_wide_size_to_editor', 10, 2 );
+
+/**
+ * Opens the content of a folio page or post with its « Sur cette page » list.
+ *
+ * @param block_content - Rendered post content.
+ * @param block - Parsed post-content block.
+ * @param instance - Block instance, read for the post it renders.
+ * @returns The content, preceded by the contents list when the queried post has enough linked sections.
+ */
+function prepend_page_contents( string $block_content, array $block, \WP_Block $instance ): string {
+	// Query loops render post content too; only the queried post's own folio gets a list.
+	$post_id = $instance->context['postId'] ?? null;
+	if ( ! is_singular( FOLIO_POST_TYPES ) || is_front_page() || get_queried_object_id() !== $post_id ) {
+		return $block_content;
+	}
+
+	$sections = Contents\sections( parse_blocks( get_post( $post_id )->post_content ), __NAMESPACE__ . '\Contents\first_tag_id' );
+
+	return Contents\navigation( $sections ) . $block_content;
+}
+add_filter( 'render_block_core/post-content', __NAMESPACE__ . '\prepend_page_contents', 10, 3 );
 
 const CONTRAST_TOGGLE_MODULE = 'codex-memoria/contrast-toggle';
 
