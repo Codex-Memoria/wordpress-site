@@ -1,0 +1,62 @@
+{
+	"settings": {
+		"title": "Codex Memoria",
+		"description": "Le code appartient à ceux qui l’utilisent",
+		"timezone": "Europe/Paris",
+		"date_format": "j F Y",
+		"time_format": "H:i",
+		"start_of_week": 1,
+		"posts_per_page": 12,
+		"default_comment_status": "closed",
+		"default_ping_status": "closed"
+	},
+	"pages": [
+		{ "slug": "projets", "title": "Projets", "file": "pages/projets.html", "menu_order": 2, "excerpt": "Les logiciels libres de Codex Memoria : gratuits, sans publicité, sans pistage, et publiés sous licence GNU AGPL." },
+		{
+			"slug": "scorify",
+			"title": "Scorify",
+			"file": "pages/scorify.html",
+			"menu_order": 0,
+			"parent": "projets",
+			"excerpt": "Compte les points de vos jeux de société. Gratuite, sans publicité et sans compte : tout reste sur votre téléphone. En développement pour Android et iOS."
+		},
+		{ "slug": "accueil", "title": "Accueil", "file": "pages/accueil.html", "menu_order": 0, "excerpt": "Codex Memoria, association loi 1901, conçoit, développe et maintient des logiciels libres, utiles au quotidien, sans publicité et sans pistage." },
+		{ "slug": "association", "title": "L'association", "file": "pages/association.html", "menu_order": 1, "excerpt": "Mission, principes, financement, gouvernance et documents officiels de Codex Memoria, association loi 1901 déclarée à Guignen en 2026." },
+		{ "slug": "actualites", "title": "Actualités", "file": "pages/actualites.html", "menu_order": 3, "excerpt": "Les nouvelles de Codex Memoria : vie de l'association, avancement des projets et nouvelles versions." },
+		{ "slug": "contribuer", "title": "Contribuer", "file": "pages/contribuer.html", "menu_order": 4, "excerpt": "Coder, traduire, tester, signaler un bug ou documenter : comment contribuer aux logiciels libres de Codex Memoria, sans être développeur." },
+		{ "slug": "adherer", "title": "Adhérer ou faire un don", "file": "pages/adherer.html", "menu_order": 5, "excerpt": "Adhérer à Codex Memoria ou faire un don : à quoi sert votre soutien et comment l'association rend ses comptes." },
+		{ "slug": "contact", "title": "Contact", "file": "pages/contact.html", "menu_order": 6, "excerpt": "Écrire à Codex Memoria pour une adhésion, un don, une contribution, une idée d'application, un partenariat ou une question sur vos données." },
+		{ "slug": "mentions-legales", "title": "Mentions légales", "file": "pages/mentions-legales.html", "menu_order": 7, "excerpt": "Mentions légales du site de Codex Memoria : éditeur, directeur de la publication, hébergeur et propriété intellectuelle." },
+		{ "slug": "confidentialite", "title": "Politique de confidentialité", "file": "pages/confidentialite.html", "menu_order": 8, "excerpt": "Ce que Codex Memoria collecte, pourquoi, combien de temps, avec qui, et comment exercer vos droits. Ce site ne pose aucun cookie de suivi." }
+	],
+	"language": "fr_FR",
+	"front_page": "accueil",
+	"posts_page": "actualites",
+	"menu": ["association", "projets", "actualites", "contribuer", "contact"],
+	"site_icon": "media/site-icon.png",
+	"default_category": { "name": "Vie de l'association", "slug": "vie-associative" },
+	"adopt": [
+		{ "type": "pages", "from": "privacy-policy", "to": "confidentialite" },
+		{ "type": "pages", "from": "podium", "to": "scorify" }
+	],
+	"trash": [
+		{ "type": "pages", "slug": "sample-page" },
+		{ "type": "posts", "slug": "hello-world" }
+	],
+	"posts": [
+		{ "slug": "codex-memoria-est-nee", "title": "Codex Memoria est née", "file": "posts/codex-memoria-est-nee.html", "excerpt": "Codex Memoria est déclarée au Journal officiel : son objet, son bureau et son premier projet, Scorify." }
+	],
+	"association": {
+		"email": "contact@codex-memoria.fr",
+		"forge_url": "https://github.com/Codex-Memoria",
+		"site_repository_url": "https://github.com/Codex-Memoria/wordpress-site",
+		"statutes_date": "3 octobre 2026",
+		"minutes_date": "3 octobre 2026"
+	},
+	"remove_plugins": ["akismet/akismet", "hello"],
+	"documents": [
+		{ "file": "documents/statuts-2026-10-03.pdf", "value": "statutes_url" },
+		{ "file": "documents/proces-verbal-ag-constitutive-2026-10-03.pdf", "value": "minutes_url" },
+		{ "file": "documents/joafe-2026-10-13-annonce-945.pdf", "value": "gazette_url" }
+	]
+}

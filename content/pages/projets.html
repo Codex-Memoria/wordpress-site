@@ -1,0 +1,19 @@
+<!-- wp:paragraph {"fontSize":"large","textColor":"soft"} -->
+<p class="has-soft-color has-text-color has-large-font-size">Toutes nos applications sont libres, gratuites quand c'est possible, sans publicité et sans pistage. Leur code devient public dès leur première version.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:query {"queryId":4,"query":{"perPage":24,"pages":0,"offset":0,"postType":"page","order":"asc","orderBy":"title","parents":[{{page:projets}}],"inherit":false},"align":"wide"} -->
+<div class="wp-block-query alignwide">
+	<!-- wp:heading {"className":"screen-reader-text"} -->
+	<h2 class="wp-block-heading screen-reader-text">Liste des projets</h2>
+	<!-- /wp:heading -->
+
+	<!-- wp:post-template {"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"280px"}} -->
+		<!-- wp:pattern {"slug":"codex-memoria/project-card"} /-->
+	<!-- /wp:post-template -->
+
+	<!-- wp:query-no-results -->
+		<!-- wp:pattern {"slug":"codex-memoria/empty-projects"} /-->
+	<!-- /wp:query-no-results -->
+</div>
+<!-- /wp:query -->
