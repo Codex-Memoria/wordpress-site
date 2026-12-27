@@ -1,0 +1,26 @@
+[
+	{
+		"name": "Akismet Anti-spam: Spam Protection",
+		"plugin": "akismet/akismet",
+		"status": "inactive",
+		"version": "5.7.2"
+	},
+	{
+		"name": "Authorization Header Fallback",
+		"plugin": "authorization-header-fallback/authorization-header-fallback",
+		"status": "active",
+		"version": "1.0.1"
+	},
+	{
+		"name": "Codex Memoria — Association",
+		"plugin": "codex-memoria-association/codex-memoria-association",
+		"status": "active",
+		"version": "1.0.0"
+	},
+	{
+		"name": "MCP Adapter",
+		"plugin": "mcp-adapter/mcp-adapter",
+		"status": "active",
+		"version": "0.7.1"
+	}
+]

@@ -1,0 +1,13 @@
+{
+	"content": "<!-- wp:paragraph {\"fontSize\":\"large\",\"textColor\":\"soft\"} -->\n<p class=\"has-soft-color has-text-color has-large-font-size\">Toutes nos applications sont libres, gratuites quand c'est possible, sans publicité et sans pistage. Leur code est public.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:query {\"queryId\":4,\"query\":{\"perPage\":24,\"pages\":0,\"offset\":0,\"postType\":\"page\",\"order\":\"asc\",\"orderBy\":\"title\",\"parents\":[13],\"inherit\":false},\"align\":\"wide\"} -->\n<div class=\"wp-block-query alignwide\">\n\t<!-- wp:heading {\"className\":\"screen-reader-text\"} -->\n\t<h2 class=\"wp-block-heading screen-reader-text\">Liste des projets</h2>\n\t<!-- /wp:heading -->\n\n\t<!-- wp:post-template {\"layout\":{\"type\":\"grid\",\"columnCount\":3,\"minimumColumnWidth\":\"280px\"}} -->\n\t\t<!-- wp:pattern {\"slug\":\"codex-memoria/project-card\"} /-->\n\t<!-- /wp:post-template -->\n\n\t<!-- wp:query-no-results -->\n\t\t<!-- wp:pattern {\"slug\":\"codex-memoria/empty-projects\"} /-->\n\t<!-- /wp:query-no-results -->\n</div>\n<!-- /wp:query -->\n",
+	"date": "2026-10-16T15:06:37",
+	"excerpt": "",
+	"id": 13,
+	"menu_order": 2,
+	"modified": "2026-10-16T15:41:31",
+	"parent": 0,
+	"slug": "projets",
+	"status": "publish",
+	"template": "",
+	"title": "Projets"
+}

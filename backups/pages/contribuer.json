@@ -1,0 +1,13 @@
+{
+	"content": "<!-- wp:pattern {\"slug\":\"codex-memoria/illustration-contribute-margin\"} /-->\n\n<!-- wp:paragraph {\"fontSize\":\"large\",\"textColor\":\"soft\"} -->\n<p class=\"has-soft-color has-text-color has-large-font-size\">Pas besoin d'être développeur. Coder, traduire, tester, signaler un bug, écrire la documentation, dessiner une icône : chaque contribution compte.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Par où commencer</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list {\"ordered\":true,\"className\":\"is-style-rows\"} -->\n<ol class=\"wp-block-list is-style-rows\">\n\t<!-- wp:list-item -->\n\t<li><strong>Utiliser et signaler.</strong> Vous avez trouvé un bug ou une phrase peu claire ? Signalez-le sur le dépôt du projet : c'est déjà une contribution.</li>\n\t<!-- /wp:list-item -->\n\n\t<!-- wp:list-item -->\n\t<li><strong>Traduire.</strong> Rendez nos applications disponibles dans votre langue.</li>\n\t<!-- /wp:list-item -->\n\n\t<!-- wp:list-item -->\n\t<li><strong>Tester.</strong> Essayez les versions en préparation et dites-nous ce qui coince.</li>\n\t<!-- /wp:list-item -->\n\n\t<!-- wp:list-item -->\n\t<li><strong>Documenter.</strong> Un guide, une capture d'écran, une réponse dans une discussion.</li>\n\t<!-- /wp:list-item -->\n\n\t<!-- wp:list-item -->\n\t<li><strong>Coder ou dessiner.</strong> Les tickets marqués « bon premier ticket » sont faits pour débuter.</li>\n\t<!-- /wp:list-item -->\n</ol>\n<!-- /wp:list -->\n\n<!-- wp:paragraph -->\n<p>Tout se passe sur <a href=\"[URL DE L'ORGANISATION CODEBERG]\">notre espace Codeberg</a>. Chaque projet y décrit sa façon de contribuer.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Une question avant de vous lancer ?</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Écrivez-nous, nous vous aiderons à trouver une première tâche à votre mesure.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:buttons -->\n<div class=\"wp-block-buttons\">\n\t<!-- wp:button -->\n\t<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"/contact/\">Nous écrire</a></div>\n\t<!-- /wp:button -->\n</div>\n<!-- /wp:buttons -->\n",
+	"date": "2026-10-16T15:06:39",
+	"excerpt": "",
+	"id": 18,
+	"menu_order": 4,
+	"modified": "2026-10-16T15:41:33",
+	"parent": 0,
+	"slug": "contribuer",
+	"status": "publish",
+	"template": "",
+	"title": "Contribuer"
+}

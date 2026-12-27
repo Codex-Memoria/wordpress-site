@@ -1,0 +1,22 @@
+[
+	{
+		"status": "active",
+		"stylesheet": "codex-memoria",
+		"version": "1.0.0"
+	},
+	{
+		"status": "inactive",
+		"stylesheet": "twentytwentyfive",
+		"version": "1.5"
+	},
+	{
+		"status": "inactive",
+		"stylesheet": "twentytwentyfour",
+		"version": "1.6"
+	},
+	{
+		"status": "inactive",
+		"stylesheet": "twentytwentythree",
+		"version": "1.7"
+	}
+]

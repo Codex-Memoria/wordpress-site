@@ -1,0 +1,7 @@
+{
+	"content": "<!-- wp:navigation-link {\"label\":\"L'association\",\"type\":\"page\",\"id\":16,\"url\":\"/association/\",\"kind\":\"post-type\"} /-->\n<!-- wp:navigation-link {\"label\":\"Projets\",\"type\":\"page\",\"id\":13,\"url\":\"/projets/\",\"kind\":\"post-type\"} /-->\n<!-- wp:navigation-link {\"label\":\"Actualités\",\"type\":\"page\",\"id\":17,\"url\":\"/actualites/\",\"kind\":\"post-type\"} /-->\n<!-- wp:navigation-link {\"label\":\"Contribuer\",\"type\":\"page\",\"id\":18,\"url\":\"/contribuer/\",\"kind\":\"post-type\"} /-->\n<!-- wp:navigation-link {\"label\":\"Contact\",\"type\":\"page\",\"id\":20,\"url\":\"/contact/\",\"kind\":\"post-type\"} /-->",
+	"id": 4,
+	"slug": "navigation",
+	"status": "publish",
+	"title": "Navigation principale"
+}

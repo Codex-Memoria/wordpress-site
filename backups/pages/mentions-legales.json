@@ -1,0 +1,13 @@
+{
+	"content": "<!-- wp:heading {\"anchor\":\"editeur\"} -->\n<h2 class=\"wp-block-heading\" id=\"editeur\">Éditeur du site</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Codex Memoria, association régie par la loi du 1<sup>er</sup> juillet 1901, déclarée le 6 octobre 2026 à la sous-préfecture de Redon (annonce n<sup>o</sup> 945, Journal officiel des associations, parution n<sup>o</sup> 20260041).<br>Siège social : 23 ter rue du Cormier, 35580 Guignen<br>Numéro RNA : W352006669<br>Téléphone : [TÉLÉPHONE]<br>Courriel : <a href=\"mailto:[ADRESSE]\">[ADRESSE]</a></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Directeur de la publication : Julien Moulin, président de l'association.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"anchor\":\"hebergement\"} -->\n<h2 class=\"wp-block-heading\" id=\"hebergement\">Hébergement</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Kaz, association régie par la loi du 1<sup>er</sup> juillet 1901, membre du collectif <a href=\"https://www.chatons.org/\">CHATONS</a><br>Siège social : Maison des Associations, 31 rue Guillaume Le Bartz, 56000 Vannes<br>Site : <a href=\"https://kaz.bzh/\">kaz.bzh</a><br>Contact : <a href=\"https://kaz.bzh/contact/\">formulaire de contact de Kaz</a><br>Téléphone : [TÉLÉPHONE DE L'HÉBERGEUR]</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"anchor\":\"propriete-intellectuelle\"} -->\n<h2 class=\"wp-block-heading\" id=\"propriete-intellectuelle\">Propriété intellectuelle</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Le nom et le logo Codex Memoria appartiennent à l'association. Sauf mention contraire, les textes du site sont publiés sous licence [Creative Commons BY-SA 4.0]. Le code de nos applications est publié sous licence GNU AGPL, sur leurs dépôts respectifs.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"anchor\":\"credits\"} -->\n<h2 class=\"wp-block-heading\" id=\"credits\">Crédits</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Site propulsé par WordPress (licence GPL). Polices Spectral, Atkinson Hyperlegible et IBM Plex Mono, sous licence SIL Open Font License, hébergées sur ce serveur. Icône du mégaphone barré adaptée de Phosphor Icons, sous licence MIT.</p>\n<!-- /wp:paragraph -->\n",
+	"date": "2026-10-16T15:06:40",
+	"excerpt": "",
+	"id": 21,
+	"menu_order": 7,
+	"modified": "2026-10-16T15:41:34",
+	"parent": 0,
+	"slug": "mentions-legales",
+	"status": "publish",
+	"template": "",
+	"title": "Mentions légales"
+}

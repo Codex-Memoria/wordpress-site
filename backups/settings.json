@@ -1,0 +1,19 @@
+{
+	"date_format": "j F Y",
+	"default_category": 1,
+	"default_comment_status": "closed",
+	"default_ping_status": "closed",
+	"description": "Le code appartient à ceux qui l’utilisent",
+	"language": "fr_FR",
+	"page_for_posts": 17,
+	"page_on_front": 15,
+	"posts_per_page": 12,
+	"show_on_front": "page",
+	"site_icon": 35,
+	"site_logo": null,
+	"start_of_week": 1,
+	"time_format": "H:i",
+	"timezone": "Europe/Paris",
+	"title": "Codex Memoria",
+	"url": "https://codex-memoria.fr"
+}
