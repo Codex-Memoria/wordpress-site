@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" aria-hidden="true" focusable="false">
+<path class="soft" d="M64,48V132M64,228V312" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path class="soft" d="M64,144V216" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" stroke-dasharray="4 6"/>
+<path class="soft" d="M40,72h8M40,96h8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path class="soft" d="M40,264h8M40,288h8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path class="base" d="M94,48H296L312,64V114A6,6 0 0 1 306,120H94A6,6 0 0 1 88,114V54A6,6 0 0 1 94,48Z" fill="currentColor"/>
+<path class="ink" d="M94,48H296L312,64V114A6,6 0 0 1 306,120H94A6,6 0 0 1 88,114V54A6,6 0 0 1 94,48Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path class="ink" d="M296,48V64H312" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path class="soft" d="M114,72H166M178,72H214M130,96H214" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="soft" d="M94,144H296L312,160V210A6,6 0 0 1 306,216H94A6,6 0 0 1 88,210V150A6,6 0 0 1 94,144ZM296,144V160H312" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" stroke-dasharray="4 6"/>
+<path class="brand" d="M112,170V190" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="base" d="M94,240H296L312,256V306A6,6 0 0 1 306,312H94A6,6 0 0 1 88,306V246A6,6 0 0 1 94,240Z" fill="currentColor"/>
+<path class="ink" d="M94,240H296L312,256V306A6,6 0 0 1 306,312H94A6,6 0 0 1 88,306V246A6,6 0 0 1 94,240Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path class="ink" d="M296,240V256H312" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path class="soft" d="M130,264H198M114,288H150M162,288H222" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

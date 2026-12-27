@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" aria-hidden="true" focusable="false">
+<path class="base" d="M54,8H186A6,6 0 0 1 192,14V146A6,6 0 0 1 186,152H54A6,6 0 0 1 48,146V14A6,6 0 0 1 54,8Z" fill="currentColor"/>
+<path class="ink" d="M54,8H186A6,6 0 0 1 192,14V146A6,6 0 0 1 186,152H54A6,6 0 0 1 48,146V14A6,6 0 0 1 54,8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path class="line" d="M68,20V140" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path class="line" d="M76,40H172M76,64H172M76,88H172M76,112H172M76,136H172" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<path class="brand" d="M82,24V38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="ink" d="M34,16A10,10 0 0 0 24,26V70A10,10 0 0 1 14,80A10,10 0 0 1 24,90V134A10,10 0 0 0 34,144" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="ink" d="M206,16A10,10 0 0 1 216,26V70A10,10 0 0 0 226,80A10,10 0 0 0 216,90V134A10,10 0 0 1 206,144" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
