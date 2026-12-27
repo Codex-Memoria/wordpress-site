@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Starts the WordPress MCP proxy with the site credentials.
+set -euo pipefail
+
+# shellcheck source=lib/load-wp-env.sh
+. "$(dirname "$0")/lib/load-wp-env.sh"
+
+export OAUTH_ENABLED=false
+
+# Residual risk: npx pins the proxy only; on a cache miss its caret-ranged dependencies resolve afresh and run
+# holding the application password. An exact devDependency run from node_modules/.bin would lock them by integrity.
+exec npx -y @automattic/mcp-wordpress-remote@0.5.1
