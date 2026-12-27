@@ -1,0 +1,6 @@
+{
+	"name": "codex-memoria-site",
+	"private": true,
+	"type": "module",
+	"description": "Dev tooling for the Codex Memoria theme; nothing here ships with the theme."
+}

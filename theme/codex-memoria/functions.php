@@ -9,6 +9,8 @@ namespace CodexMemoria;
 
 defined( 'ABSPATH' ) || exit;
 
+const CONTRAST_STORAGE_KEY = 'cm-contrast';
+
 // Post types whose templates (page.html, single.html) set their content in a folio.
 const FOLIO_POST_TYPES = array( 'page', 'post' );
 
@@ -49,6 +51,55 @@ function add_folio_wide_size_to_editor( array $settings, \WP_Block_Editor_Contex
 	return $settings;
 }
 add_filter( 'block_editor_settings_all', __NAMESPACE__ . '\add_folio_wide_size_to_editor', 10, 2 );
+
+const CONTRAST_TOGGLE_MODULE = 'codex-memoria/contrast-toggle';
+
+// The contrast toggle's modules in assets/js, the entry first, each with the files its relative imports name.
+const CONTRAST_MODULES = array(
+	'contrast-toggle.js'     => array( 'contrast-controller.js', 'contrast-state.js', 'contrast-tooltip.js' ),
+	'contrast-controller.js' => array( 'contrast-state.js' ),
+	'contrast-state.js'      => array(),
+	'contrast-tooltip.js'    => array(),
+);
+
+/**
+ * @param file - File name in assets/js.
+ * @returns The file's public URL.
+ */
+function script_module_url( string $file ): string {
+	return get_stylesheet_directory_uri() . '/assets/js/' . $file;
+}
+
+/**
+ * Enqueues the contrast toggle, each module it imports versioned by its own file.
+ *
+ * The imports stay relative, so node --test loads the files as they are. Each imported module is registered under the
+ * URL a relative import resolves to: the import map then sends that URL on to the module's ?ver URL.
+ */
+function enqueue_contrast_toggle(): void {
+	foreach ( CONTRAST_MODULES as $file => $imports ) {
+		wp_register_script_module(
+			array_key_first( CONTRAST_MODULES ) === $file ? CONTRAST_TOGGLE_MODULE : script_module_url( $file ),
+			script_module_url( $file ),
+			array_map( __NAMESPACE__ . '\script_module_url', $imports ),
+			(string) filemtime( get_stylesheet_directory() . '/assets/js/' . $file )
+		);
+	}
+
+	wp_enqueue_script_module( CONTRAST_TOGGLE_MODULE );
+}
+add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\enqueue_contrast_toggle' );
+
+/**
+ * Applies the stored contrast choice before first paint, so the page never flashes the other mode.
+ */
+function print_contrast_preload(): void {
+	printf(
+		"<script>try{var v=localStorage.getItem(%s);if(v){document.documentElement.dataset.contrast=v;}}catch(e){}</script>\n",
+		wp_json_encode( CONTRAST_STORAGE_KEY )
+	);
+}
+add_action( 'wp_head', __NAMESPACE__ . '\print_contrast_preload', 1 );
 
 /**
  * Appends the SVG favicon, which follows the colour scheme, to core's PNG site icons; Safari and touch icons keep the PNGs.
