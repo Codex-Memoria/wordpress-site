@@ -1,0 +1,46 @@
+<!-- wp:template-part {"slug":"header","area":"header"} /-->
+
+<!-- wp:group {"tagName":"main","align":"full","style":{"spacing":{"margin":{"top":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group alignfull" style="margin-top:0;padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
+	<!-- wp:group {"tagName":"article","align":"wide","className":"cm-folio","layout":{"type":"constrained","justifyContent":"left"}} -->
+	<article class="wp-block-group alignwide cm-folio">
+		<!-- wp:paragraph {"className":"is-style-rubric"} -->
+		<p class="is-style-rubric">§ Recherche</p>
+		<!-- /wp:paragraph -->
+
+		<!-- wp:query-title {"type":"search","level":1} /-->
+
+		<!-- wp:search {"label":"Rechercher sur le site","buttonText":"Rechercher"} /-->
+
+		<!-- wp:query {"queryId":1,"query":{"inherit":true},"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
+		<div class="wp-block-query" style="margin-top:var(--wp--preset--spacing--50)">
+			<!-- wp:post-template {"className":"cm-rows"} -->
+				<!-- wp:group {"style":{"spacing":{"blockGap":"8px"}},"layout":{"type":"flex","orientation":"vertical"}} -->
+				<div class="wp-block-group">
+					<!-- wp:post-title {"isLink":true,"level":2,"fontSize":"x-large"} /-->
+					<!-- wp:post-excerpt {"excerptLength":30,"textColor":"soft"} /-->
+				</div>
+				<!-- /wp:group -->
+			<!-- /wp:post-template -->
+
+			<!-- wp:query-no-results -->
+				<!-- wp:paragraph -->
+				<p>Aucun résultat pour cette recherche. Essayez un autre mot, ou prenez l'une de ces pistes.</p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:pattern {"slug":"codex-memoria/destinations"} /-->
+			<!-- /wp:query-no-results -->
+
+			<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between"}} -->
+				<!-- wp:query-pagination-previous {"label":"Résultats précédents"} /-->
+				<!-- wp:query-pagination-numbers /-->
+				<!-- wp:query-pagination-next {"label":"Résultats suivants"} /-->
+			<!-- /wp:query-pagination -->
+		</div>
+		<!-- /wp:query -->
+	</article>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","area":"footer"} /-->

@@ -1,0 +1,55 @@
+<!-- wp:template-part {"slug":"header","area":"header"} /-->
+
+<!-- wp:group {"tagName":"main","align":"full","style":{"spacing":{"margin":{"top":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group alignfull" style="margin-top:0;padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
+	<!-- wp:group {"align":"wide","className":"cm-folio","layout":{"type":"constrained","contentSize":"","justifyContent":"left"}} -->
+	<div class="wp-block-group alignwide cm-folio">
+		<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
+		<div class="wp-block-group alignwide">
+			<!-- wp:group {"style":{"spacing":{"blockGap":"8px"}},"layout":{"type":"flex","orientation":"vertical"}} -->
+			<div class="wp-block-group">
+				<!-- wp:paragraph {"className":"is-style-rubric"} -->
+				<p class="is-style-rubric">§ Journal</p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:heading {"level":1} -->
+				<h1 class="wp-block-heading">Actualités</h1>
+				<!-- /wp:heading -->
+			</div>
+			<!-- /wp:group -->
+
+			<!-- wp:paragraph {"className":"is-style-arrow"} -->
+			<p class="is-style-arrow"><a href="/feed/">Flux RSS</a></p>
+			<!-- /wp:paragraph -->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:heading {"className":"screen-reader-text"} -->
+		<h2 class="wp-block-heading screen-reader-text">Liste des articles</h2>
+		<!-- /wp:heading -->
+
+		<!-- wp:query {"queryId":1,"query":{"perPage":12,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
+		<div class="wp-block-query alignwide" style="margin-top:var(--wp--preset--spacing--50)">
+			<!-- wp:post-template {"className":"cm-rows"} -->
+			<!-- wp:pattern {"slug":"codex-memoria/news-item"} /-->
+		<!-- /wp:post-template -->
+
+			<!-- wp:query-no-results -->
+				<!-- wp:pattern {"slug":"codex-memoria/empty-news"} /-->
+
+				<!-- wp:pattern {"slug":"codex-memoria/illustration-journal-empty"} /-->
+			<!-- /wp:query-no-results -->
+
+			<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between"}} -->
+				<!-- wp:query-pagination-previous {"label":"Plus récentes"} /-->
+				<!-- wp:query-pagination-numbers /-->
+				<!-- wp:query-pagination-next {"label":"Plus anciennes"} /-->
+			<!-- /wp:query-pagination -->
+		</div>
+		<!-- /wp:query -->
+	</div>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","area":"footer"} /-->
