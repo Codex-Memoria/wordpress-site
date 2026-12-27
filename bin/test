@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Runs every check: Python deploy tool, contrast toggle logic, PHP syntax and unit tests (theme and plugin), JSON validity.
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root"
+
+PYTHONPATH=tools python3 -m unittest discover -s tests
+node --test tests/*.test.js
+find theme plugin -name '*.php' -print0 | xargs -0 -n1 php -l | { grep -v '^No syntax errors' || true; }
+python3 -c 'import json, sys; [json.load(open(p)) for p in sys.argv[1:]]' theme/codex-memoria/theme.json content/site.json plugin/codex-memoria-association/fields.json
+for t in tests/*.test.php; do php "$t"; done
+echo "all checks passed"

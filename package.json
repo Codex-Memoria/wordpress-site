@@ -4,6 +4,7 @@
 	"type": "module",
 	"description": "Dev tooling for the Codex Memoria theme; nothing here ships with the theme.",
 	"scripts": {
+		"test": "bin/test",
 		"a11y": "node tests/a11y/axe-audit.js",
 		"privacy": "node tests/privacy/third-party-audit.js",
 		"headers": "node tests/security/headers-audit.js",
