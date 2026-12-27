@@ -127,6 +127,17 @@ function print_theme_color(): void {
 add_action( 'wp_head', __NAMESPACE__ . '\print_theme_color', 2 );
 
 /**
+ * Prints the no-script stylesheet: the overlay menu and the contrast toggle need script modules.
+ */
+function print_no_script_styles(): void {
+	$path = get_stylesheet_directory() . '/assets/css/no-script.css';
+	$url  = add_query_arg( 'ver', (string) filemtime( $path ), get_stylesheet_directory_uri() . '/assets/css/no-script.css' );
+
+	printf( "<noscript><link rel=\"stylesheet\" href=\"%s\"></noscript>\n", esc_url( $url ) );
+}
+add_action( 'wp_head', __NAMESPACE__ . '\print_no_script_styles', 20 );
+
+/**
  * Registers the identity's block styles; their look lives in style.css.
  */
 function register_block_styles(): void {

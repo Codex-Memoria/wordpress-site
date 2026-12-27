@@ -1,0 +1,34 @@
+/* Loaded inside <noscript>: without script modules the menu shows inline and the contrast toggle is hidden. */
+.cm-contrast-toggle,
+.cm-header .wp-block-navigation__responsive-container-open:not(.always-shown) {
+	display: none;
+}
+
+.cm-header .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+	display: block;
+	position: static;
+}
+
+/* Below 600px core leaves the close button to the overlay; nothing opens it here. */
+.cm-header .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__responsive-container-close {
+	display: none;
+}
+
+.cm-header .cm-header__bar,
+.cm-header .cm-header__bar > .wp-block-group,
+.cm-header .wp-block-navigation__container {
+	flex-wrap: wrap;
+}
+
+.cm-header .cm-header__cta {
+	display: flex;
+}
+
+/* A wrapped header is too tall to stick. */
+.wp-site-blocks > header.wp-block-template-part {
+	position: static;
+}
+
+html {
+	scroll-padding-top: var(--wp--preset--spacing--30);
+}
