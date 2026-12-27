@@ -6,6 +6,11 @@
 	},
 	{
 		"status": "inactive",
+		"stylesheet": "ipsum",
+		"version": "1.0"
+	},
+	{
+		"status": "inactive",
 		"stylesheet": "twentytwentyfive",
 		"version": "1.5"
 	},

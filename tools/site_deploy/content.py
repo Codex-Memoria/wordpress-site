@@ -25,6 +25,10 @@ class CyclicPagesError(ValueError):
     """Pages of the manifest name each other as parents, so none of them can be created first."""
 
 
+class UnreadableOptionError(ValueError):
+    """The site holds association values that its settings route does not return."""
+
+
 def site_root(api_url: str) -> str:
     """Returns the site root of a REST endpoint URL.
 
@@ -130,8 +134,17 @@ def _json_string(value: str) -> str:
 
 
 def option_values(option: object) -> dict[str, Any]:
-    """Reads an object option from the settings route; PHP encodes an empty array as a JSON list."""
-    return dict(option) if isinstance(option, Mapping) else {}
+    """Reads the association option from the settings route; PHP encodes an empty array as a JSON list.
+
+    Raises:
+        UnreadableOptionError: The route answers null, as WordPress does when the stored values break the option's
+            schema: a field removed from the plugin is enough. Reading them as empty would overwrite them.
+    """
+    if isinstance(option, Mapping):
+        return dict(option)
+    if option == []:
+        return {}
+    raise UnreadableOptionError("the site does not return its association values: save Réglages › Association once in the admin")
 
 
 def missing_values(held: Mapping[str, Any], wanted: Mapping[str, str]) -> dict[str, str]:

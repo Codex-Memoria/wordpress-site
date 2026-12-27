@@ -200,6 +200,17 @@ class DeployerTest(unittest.TestCase):
 
         self.assertEqual(wp.settings["codex_memoria_association"]["email"], "contact@codex-memoria.fr")
 
+    def test_leaves_association_values_it_cannot_read(self) -> None:
+        # WordPress answers null for a stored option its schema refuses, such as one holding a field since removed.
+        wp = FakeWp(pages=[], navigation=[])
+        wp.settings["codex_memoria_association"] = None
+
+        failures = self.failures(wp)
+
+        self.assertIsNone(wp.settings["codex_memoria_association"])
+        self.assertEqual([(f.step, f.item) for f in failures], [("association values", "codex_memoria_association")])
+        self.assertIn("save Réglages › Association", str(failures[0].error))
+
     def test_reports_a_missing_association_plugin(self) -> None:
         wp = FakeWp(pages=[], navigation=[])
         del wp.settings["codex_memoria_association"]

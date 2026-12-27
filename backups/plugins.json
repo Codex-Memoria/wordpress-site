@@ -1,26 +1,20 @@
 [
 	{
-		"name": "Akismet Anti-spam: Spam Protection",
-		"plugin": "akismet/akismet",
-		"status": "inactive",
-		"version": "5.7.2"
-	},
-	{
-		"name": "Authorization Header Fallback",
-		"plugin": "authorization-header-fallback/authorization-header-fallback",
+		"name": "AI Provider for Anthropic",
+		"plugin": "ai-provider-for-anthropic/plugin",
 		"status": "active",
-		"version": "1.0.1"
+		"version": "1.0.6"
 	},
 	{
 		"name": "Codex Memoria — Association",
 		"plugin": "codex-memoria-association/codex-memoria-association",
 		"status": "active",
-		"version": "1.0.0"
+		"version": "1.2.0"
 	},
 	{
 		"name": "MCP Adapter",
 		"plugin": "mcp-adapter/mcp-adapter",
 		"status": "active",
-		"version": "0.7.1"
+		"version": "0.7.4"
 	}
 ]
