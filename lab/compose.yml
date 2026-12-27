@@ -1,0 +1,33 @@
+# Local lab for the browser gates: http://localhost:8089, theme and plugin mounted read-only from this repository.
+name: wplab
+services:
+  db:
+    image: mariadb:11
+    environment: { MARIADB_ROOT_PASSWORD: root, MARIADB_DATABASE: wp, MARIADB_USER: wp, MARIADB_PASSWORD: wp }
+  wp:
+    image: wordpress:php8.3-apache
+    depends_on: [db]
+    # Loopback only: the lab runs whatever PHP the image ships, and nothing outside this machine needs it.
+    ports: ["127.0.0.1:8089:80"]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp
+      WORDPRESS_DB_NAME: wp
+      WORDPRESS_DEBUG: "1"
+      WORDPRESS_CONFIG_EXTRA: "define('WP_ENVIRONMENT_TYPE','local'); define('WP_DEBUG_LOG', '/tmp/wp-debug.log'); define('WP_DEBUG_DISPLAY', false);"
+    volumes:
+      - wpdata:/var/www/html
+      - ../theme/codex-memoria:/var/www/html/wp-content/themes/codex-memoria:ro
+      - ../plugin/codex-memoria-association:/var/www/html/wp-content/plugins/codex-memoria-association:ro
+  cli:
+    image: wordpress:cli-php8.3
+    depends_on: [wp]
+    user: "33:33"
+    environment: { WORDPRESS_DB_HOST: db, WORDPRESS_DB_USER: wp, WORDPRESS_DB_PASSWORD: wp, WORDPRESS_DB_NAME: wp }
+    volumes:
+      - wpdata:/var/www/html
+      - ../theme/codex-memoria:/var/www/html/wp-content/themes/codex-memoria:ro
+      - ../plugin/codex-memoria-association:/var/www/html/wp-content/plugins/codex-memoria-association:ro
+    entrypoint: ["sleep", "infinity"]
+volumes: { wpdata: {} }
