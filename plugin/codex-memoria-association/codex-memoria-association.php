@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Codex Memoria — Association
- * Description: Réglages › Association : courriel, liens d'adhésion et de don, adresses GitHub, documents officiels. Les pages et le thème les affichent là où ils écrivent {{association:clé}}.
+ * Description: Réglages › Association : courriel, liens d'adhésion et de don, adresses GitHub, documents officiels. Les pages et le thème les affichent là où ils écrivent {{association:clé}}. Ajoute aussi les en-têtes de sécurité des pages publiques.
  * Version: 1.0.0
  * Requires at least: 7.1
  * Requires PHP: 8.1
@@ -19,6 +19,7 @@ defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/inc/values.php';
 require_once __DIR__ . '/inc/settings.php';
+require_once __DIR__ . '/inc/headers.php';
 
 /**
  * Writes the stored values into a rendered block, or leaves the block out when one of its values is empty, and leaves
@@ -42,6 +43,7 @@ function fill_block( string $block_content, array $block ): string {
 }
 add_filter( 'render_block', __NAMESPACE__ . '\fill_block', 5, 2 );
 
+add_action( 'send_headers', __NAMESPACE__ . '\send_security_headers' );
 add_action( 'init', __NAMESPACE__ . '\register_option' );
 add_action( 'admin_init', __NAMESPACE__ . '\register_form' );
 add_action( 'admin_menu', __NAMESPACE__ . '\add_page' );
