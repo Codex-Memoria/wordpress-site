@@ -1,0 +1,22 @@
+{
+	"email": "contact@codex-memoria.fr",
+	"membership_url": "https://example.org/adhesion",
+	"donation_url": "https://example.org/don",
+	"payment_platform": "Plateforme d'exemple",
+	"forge_url": "https://example.org/github/codex-memoria",
+	"issues_url": "https://example.org/github/codex-memoria/tickets",
+	"site_repository_url": "https://example.org/github/codex-memoria/site",
+	"scorify_repository_url": "https://example.org/github/codex-memoria/scorify",
+	"scorify_issues_url": "https://example.org/github/codex-memoria/scorify/tickets",
+	"next_meeting": "samedi 13 mars 2027 à Guignen",
+	"statutes_url": "https://example.org/statuts.pdf",
+	"statutes_date": "6 octobre 2026",
+	"activity_report_url": "https://example.org/rapport-activite.pdf",
+	"activity_report_year": "2027",
+	"activity_report_date": "13 mars 2027",
+	"financial_report_url": "https://example.org/rapport-financier.pdf",
+	"financial_report_year": "2027",
+	"minutes_url": "https://example.org/proces-verbal.pdf",
+	"minutes_date": "13 mars 2027",
+	"gazette_url": "https://example.org/journal-officiel"
+}

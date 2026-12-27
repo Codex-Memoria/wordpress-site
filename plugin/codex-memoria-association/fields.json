@@ -1,0 +1,57 @@
+{
+	"sections": [
+		{
+			"id": "contact",
+			"title": "Contact",
+			"fields": [
+				{ "key": "email", "label": "Courriel public", "type": "email" }
+			]
+		},
+		{
+			"id": "support",
+			"title": "Adhésion et dons",
+			"description": "Sans lien, le bouton correspondant n'apparaît pas.",
+			"fields": [
+				{ "key": "membership_url", "label": "Lien d'adhésion", "type": "url" },
+				{ "key": "donation_url", "label": "Lien de don", "type": "url" },
+				{ "key": "payment_platform", "label": "Plateforme de paiement", "type": "text", "help": "Nom affiché dans la politique de confidentialité, par exemple HelloAsso." }
+			]
+		},
+		{
+			"id": "code",
+			"title": "Code source",
+			"description": "Adresses GitHub ; sans adresse, le lien correspondant n'apparaît pas.",
+			"fields": [
+				{ "key": "forge_url", "label": "Organisation GitHub", "type": "url" },
+				{ "key": "issues_url", "label": "Suivi des tickets", "type": "url" },
+				{ "key": "site_repository_url", "label": "Dépôt de ce site", "type": "url" },
+				{ "key": "scorify_repository_url", "label": "Dépôt de Scorify", "type": "url" },
+				{ "key": "scorify_issues_url", "label": "Tickets de Scorify", "type": "url" }
+			]
+		},
+		{
+			"id": "governance",
+			"title": "Vie associative",
+			"fields": [
+				{ "key": "next_meeting", "label": "Prochaine assemblée générale", "type": "text", "help": "Date et lieu, par exemple « samedi 13 mars 2027 à Guignen »." }
+			]
+		},
+		{
+			"id": "documents",
+			"title": "Documents officiels",
+			"description": "Déposez chaque PDF dans Médias, puis collez son adresse ici. Un document sans adresse n'est pas listé.",
+			"fields": [
+				{ "key": "statutes_url", "label": "Statuts (PDF)", "type": "url" },
+				{ "key": "statutes_date", "label": "Statuts : date d'adoption", "type": "text" },
+				{ "key": "activity_report_url", "label": "Rapport d'activité (PDF)", "type": "url" },
+				{ "key": "activity_report_year", "label": "Rapport d'activité : année", "type": "text" },
+				{ "key": "activity_report_date", "label": "Rapport d'activité : date d'approbation", "type": "text" },
+				{ "key": "financial_report_url", "label": "Rapport financier (PDF)", "type": "url" },
+				{ "key": "financial_report_year", "label": "Rapport financier : exercice", "type": "text" },
+				{ "key": "minutes_url", "label": "Procès-verbal de la dernière assemblée générale (PDF)", "type": "url" },
+				{ "key": "minutes_date", "label": "Procès-verbal : date de l'assemblée", "type": "text" },
+				{ "key": "gazette_url", "label": "Annonce au Journal officiel", "type": "url" }
+			]
+		}
+	]
+}
