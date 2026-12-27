@@ -13,6 +13,7 @@ import urllib.parse
 from pathlib import Path, PurePosixPath
 from typing import Any, Mapping, Protocol, Sequence
 
+from .content import option_values
 from .wp_client import WpApiError
 
 _LIVE_STATUSES = "publish,future,draft,pending,private"
@@ -54,6 +55,7 @@ _MEDIA_FIELDS: Mapping[str, Sequence[str]] = {
 _CATEGORY_FIELDS: Mapping[str, Sequence[str]] = {"id": ("id",), "name": ("name",), "slug": ("slug",), "description": ("description",), "parent": ("parent",)}
 _PLUGIN_FIELDS: Mapping[str, Sequence[str]] = {"plugin": ("plugin",), "name": ("name",), "version": ("version",), "status": ("status",)}
 _THEME_FIELDS: Mapping[str, Sequence[str]] = {"stylesheet": ("stylesheet",), "version": ("version",), "status": ("status",)}
+_ASSOCIATION_OPTION = "codex_memoria_association"
 # The settings route also returns the admin email, which a public snapshot must not carry.
 _SETTINGS_KEPT = (
     "title",
@@ -73,7 +75,7 @@ _SETTINGS_KEPT = (
     "default_ping_status",
     "site_icon",
     "site_logo",
-    "codex_memoria_association",
+    _ASSOCIATION_OPTION,
 )
 
 
@@ -151,7 +153,10 @@ class Backup:
         _write_json(snapshot / "plugins.json", [pick(plugin, _PLUGIN_FIELDS) for plugin in self._api.get("/wp/v2/plugins", {"context": "edit"})])
         _write_json(snapshot / "themes.json", [pick(theme, _THEME_FIELDS) for theme in self._api.get("/wp/v2/themes", {"context": "edit"})])
         settings = self._api.get("/wp/v2/settings", {})
-        _write_json(snapshot / "settings.json", {key: settings[key] for key in _SETTINGS_KEPT if key in settings})
+        kept = {key: settings[key] for key in _SETTINGS_KEPT if key in settings}
+        if _ASSOCIATION_OPTION in kept:
+            kept[_ASSOCIATION_OPTION] = option_values(kept[_ASSOCIATION_OPTION])
+        _write_json(snapshot / "settings.json", kept)
         self._write_media(snapshot)
 
     def _write_media(self, snapshot: Path) -> None:

@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from site_deploy.backup import Backup, BackupError, pick, upload_path
+from site_deploy.content import UnreadableOptionError
 from site_deploy.wp_client import WpApiError
 
 SITE = "https://codex-memoria.fr"
@@ -102,6 +103,16 @@ class BackupTest(unittest.TestCase):
         Backup(FakeSite(), self.target, self.log).run()
 
         self.assertEqual(self.read("settings.json"), {"title": "Codex Memoria", "codex_memoria_association": {"email": "contact@codex-memoria.fr"}})
+
+    def test_refuses_association_values_it_cannot_read(self) -> None:
+        # WordPress answers null for a stored option its schema refuses; the snapshot would lose every value.
+        site = FakeSite()
+        site.settings["codex_memoria_association"] = None
+
+        with self.assertRaisesRegex(UnreadableOptionError, "save Réglages › Association"):
+            Backup(site, self.target, self.log).run()
+
+        self.assertFalse(self.target.exists())
 
     def test_downloads_every_upload_next_to_its_record(self) -> None:
         Backup(FakeSite(), self.target, self.log).run()
