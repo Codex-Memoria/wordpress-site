@@ -20,6 +20,14 @@
 			"parent": "projets",
 			"excerpt": "Compte les points de vos jeux de société. Gratuite, sans publicité et sans compte : tout reste sur votre téléphone. En développement pour Android et iOS."
 		},
+		{
+			"slug": "confidentialite-scorify",
+			"title": "Confidentialité de Scorify",
+			"file": "pages/scorify-confidentialite.html",
+			"menu_order": 0,
+			"parent": "scorify",
+			"excerpt": "Ce que l'application Scorify garde sur votre téléphone, ce qu'elle demande à Internet et ce qu'elle ne fait jamais. En français et en anglais."
+		},
 		{ "slug": "accueil", "title": "Accueil", "file": "pages/accueil.html", "menu_order": 0, "excerpt": "Codex Memoria, association loi 1901, conçoit, développe et maintient des logiciels libres, utiles au quotidien, sans publicité et sans pistage." },
 		{ "slug": "association", "title": "L'association", "file": "pages/association.html", "menu_order": 1, "excerpt": "Mission, principes, financement, gouvernance et documents officiels de Codex Memoria, association loi 1901 déclarée à Guignen en 2026." },
 		{ "slug": "actualites", "title": "Actualités", "file": "pages/actualites.html", "menu_order": 3, "excerpt": "Les nouvelles de Codex Memoria : vie de l'association, avancement des projets et nouvelles versions." },
